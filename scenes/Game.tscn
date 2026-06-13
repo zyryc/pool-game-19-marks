@@ -1,0 +1,367 @@
+[gd_scene load_steps=34 format=3 uid="uid://cfjajcpq1p888"]
+
+[ext_resource type="Texture2D" uid="uid://cs4q70i0wpv8h" path="res://assets/images/table.png" id="1_ibkli"]
+[ext_resource type="Texture2D" uid="uid://ca2cnudu2h2qs" path="res://assets/images/ball_16.png" id="2_qbsmt"]
+[ext_resource type="Script" uid="uid://dvs4cyjh7vtk8" path="res://scripts/CueBall.gd" id="2_sv1m6"]
+[ext_resource type="Script" uid="uid://b0qkhl6ddhqhl" path="res://scripts/Walls.gd" id="3_bneo8"]
+[ext_resource type="Texture2D" uid="uid://k625n3i0woub" path="res://assets/images/ball 1.png" id="3_vjgi4"]
+[ext_resource type="Script" uid="uid://bot0xgnlr4gbl" path="res://scripts/Ball.gd" id="4_a8wo8"]
+[ext_resource type="Texture2D" uid="uid://dqxo07kmskp5i" path="res://assets/images/ball 2.png" id="4_kyk2p"]
+[ext_resource type="Texture2D" uid="uid://b425wjrnikaxa" path="res://assets/images/ball 3.png" id="5_45i86"]
+[ext_resource type="Texture2D" uid="uid://xtr38ygajeex" path="res://assets/images/ball 4.png" id="6_sv1m6"]
+[ext_resource type="Texture2D" uid="uid://dhmn16n8xu12b" path="res://assets/images/ball_5.png" id="7_a8wo8"]
+[ext_resource type="Texture2D" uid="uid://b1j6yetf7a1gl" path="res://assets/images/ball_6.png" id="8_attvq"]
+[ext_resource type="Texture2D" uid="uid://0apld3cgi5qx" path="res://assets/images/ball_7.png" id="9_bneo8"]
+[ext_resource type="Texture2D" uid="uid://bj5o1uy2ypmw0" path="res://assets/images/ball_8.png" id="10_ocgqw"]
+[ext_resource type="Texture2D" uid="uid://c3qtw58gkuknj" path="res://assets/images/ball_9.png" id="11_jbgew"]
+[ext_resource type="Texture2D" uid="uid://dqjh5q4ack03i" path="res://assets/images/ball_10.png" id="12_a85ww"]
+[ext_resource type="Texture2D" uid="uid://81lu4acl2sk6" path="res://assets/images/ball_11.png" id="13_jhsr3"]
+[ext_resource type="Texture2D" uid="uid://cegntihd642wo" path="res://assets/images/ball_12.png" id="14_0bq3a"]
+[ext_resource type="Texture2D" uid="uid://cbc82ais5otrx" path="res://assets/images/ball_13.png" id="15_754j2"]
+[ext_resource type="Texture2D" uid="uid://c656isw21gd8o" path="res://assets/images/ball_14.png" id="16_i4jil"]
+[ext_resource type="Texture2D" uid="uid://cog8w4qmq6eh4" path="res://assets/images/ball_15.png" id="17_jai3c"]
+[ext_resource type="Script" uid="uid://tr0f7bcpha6t" path="res://scripts/Cue.gd" id="18_45i86"]
+[ext_resource type="Texture2D" uid="uid://dliucdusj15a0" path="res://assets/images/cue.png" id="18_kyk2p"]
+
+[sub_resource type="GDScript" id="GDScript_attvq"]
+script/source = "# Attach this script to your StaticBody2D
+extends StaticBody2D
+
+@export var bounce: float = 0.7
+@export var friction: float = 0.3
+
+func _ready():
+	# Create and apply physics material directly to the StaticBody2D
+	var physics_material = PhysicsMaterial.new()
+	physics_material.bounce = bounce
+	physics_material.friction = friction
+	
+	# Apply to the StaticBody2D itself (affects all collision shapes)
+	self.physics_material_override = physics_material
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kyk2p"]
+size = Vector2(1148, 645)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bneo8"]
+bounce = 0.8
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attvq"]
+size = Vector2(966, 53)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ocgqw"]
+bounce = 0.8
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bneo8"]
+size = Vector2(57, 466.5)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jbgew"]
+bounce = 0.8
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ocgqw"]
+size = Vector2(53, 467)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_attvq"]
+bounce = 0.8
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jbgew"]
+size = Vector2(968.5, 55)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attvq"]
+radius = 18.0
+
+[node name="Game" type="Node"]
+
+[node name="Table" type="Node2D" parent="."]
+
+[node name="TableSprite" type="Sprite2D" parent="Table"]
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("1_ibkli")
+centered = false
+
+[node name="TableCollision" type="StaticBody2D" parent="Table"]
+script = SubResource("GDScript_attvq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/TableCollision"]
+position = Vector2(573, 324.5)
+shape = SubResource("RectangleShape2D_kyk2p")
+
+[node name="Walls" type="Node2D" parent="Table"]
+script = ExtResource("3_bneo8")
+
+[node name="TopWall" type="StaticBody2D" parent="Table/Walls"]
+physics_material_override = SubResource("PhysicsMaterial_bneo8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Walls/TopWall"]
+position = Vector2(574, 27)
+shape = SubResource("RectangleShape2D_attvq")
+
+[node name="LeftWall" type="StaticBody2D" parent="Table/Walls"]
+physics_material_override = SubResource("PhysicsMaterial_ocgqw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Walls/LeftWall"]
+position = Vector2(26.5, 325.75)
+shape = SubResource("RectangleShape2D_bneo8")
+
+[node name="RightWall" type="StaticBody2D" parent="Table/Walls"]
+physics_material_override = SubResource("PhysicsMaterial_jbgew")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Walls/RightWall"]
+position = Vector2(1124.5, 323)
+shape = SubResource("RectangleShape2D_ocgqw")
+
+[node name="BottomWall" type="StaticBody2D" parent="Table/Walls"]
+physics_material_override = SubResource("PhysicsMaterial_attvq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Walls/BottomWall"]
+position = Vector2(575, 622.5)
+shape = SubResource("RectangleShape2D_jbgew")
+
+[node name="Balls" type="Node2D" parent="."]
+
+[node name="CueBall" type="RigidBody2D" parent="Balls"]
+position = Vector2(16, -2)
+script = ExtResource("2_sv1m6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/CueBall"]
+position = Vector2(856, 305)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("2_qbsmt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/CueBall"]
+position = Vector2(856, 305)
+shape = SubResource("CircleShape2D_attvq")
+
+[node name="Ball1" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball1"]
+position = Vector2(93, 322)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("3_vjgi4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball1"]
+
+[node name="Ball2" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball2"]
+position = Vector2(1059, 330)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("4_kyk2p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball2"]
+
+[node name="Ball3" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball3"]
+position = Vector2(384, 320)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("5_45i86")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball3"]
+
+[node name="Ball4" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball4"]
+position = Vector2(192, 91.99999)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("6_sv1m6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball4"]
+
+[node name="Ball5" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball5"]
+position = Vector2(698.99994, 91.99999)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("7_a8wo8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball5"]
+
+[node name="Ball6" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball6"]
+position = Vector2(200, 557.99994)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("8_attvq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball6"]
+
+[node name="Ball7" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball7"]
+position = Vector2(701.99994, 558)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("9_bneo8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball7"]
+
+[node name="Ball8" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball8"]
+position = Vector2(1060, 198)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("10_ocgqw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball8"]
+
+[node name="Ball9" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball9"]
+position = Vector2(91.99999, 199)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("11_jbgew")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball9"]
+
+[node name="Ball10" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball10"]
+position = Vector2(92.99999, 448.99997)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("12_a85ww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball10"]
+
+[node name="Ball11" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball11"]
+position = Vector2(1059, 448.99997)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("13_jhsr3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball11"]
+
+[node name="Ball12" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball12"]
+position = Vector2(889, 558)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("14_0bq3a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball12"]
+
+[node name="Ball13" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball13"]
+position = Vector2(431, 558)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("15_754j2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball13"]
+
+[node name="Ball15" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball15"]
+position = Vector2(431, 91.99999)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("17_jai3c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball15"]
+
+[node name="Ball14" type="RigidBody2D" parent="Balls"]
+script = ExtResource("4_a8wo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balls/Ball14"]
+position = Vector2(879, 91.99999)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("16_i4jil")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balls/Ball14"]
+
+[node name="Pockets" type="Node2D" parent="."]
+
+[node name="Pocket_TL" type="Area2D" parent="Pockets"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/Pocket_TL"]
+
+[node name="Pocket_TM" type="Area2D" parent="Pockets"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/Pocket_TM"]
+
+[node name="Pocket_TR" type="Area2D" parent="Pockets"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/Pocket_TR"]
+
+[node name="Pocket_BL" type="Area2D" parent="Pockets"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/Pocket_BL"]
+
+[node name="Pocket_BM" type="Area2D" parent="Pockets"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/Pocket_BM"]
+
+[node name="Pocket_BR" type="Area2D" parent="Pockets"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pockets/Pocket_BR"]
+
+[node name="Cue" type="Node2D" parent="."]
+script = ExtResource("18_45i86")
+
+[node name="AimLine" type="Line2D" parent="Cue"]
+
+[node name="Pivot" type="Node2D" parent="Cue"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Cue/Pivot"]
+position = Vector2(667, -185)
+scale = Vector2(0.253, 0.253)
+texture = ExtResource("18_kyk2p")
+centered = false
+
+[node name="CueTip" type="Node2D" parent="Cue/Pivot"]
+position = Vector2(235, 488)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TurnLabel" type="Label" parent="UI/HUD"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ActiveBallLabel" type="Label" parent="UI/HUD"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ScoreContainer" type="VBoxContainer" parent="UI/HUD"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Player1Score" type="Label" parent="UI/HUD/ScoreContainer"]
+layout_mode = 2
+
+[node name="Player2Score" type="Label" parent="UI/HUD/ScoreContainer"]
+layout_mode = 2
+
+[node name="EndTurnButton" type="Button" parent="UI/HUD"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Debug" type="Node" parent="."]
+
+[node name="FPSLabel" type="Label" parent="Debug"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="PhysicsDraw" type="Node2D" parent="Debug"]
